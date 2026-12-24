@@ -19,7 +19,7 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 
     @Query("""
         SELECT p FROM Project p
-        WHERE (:q IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :q, '%')))
+        WHERE (CAST(:q AS string) IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', CAST(:q AS string), '%')))
           AND (:status IS NULL OR p.status = :status)
     """)
     Page<Project> search(@Param("q") String q,

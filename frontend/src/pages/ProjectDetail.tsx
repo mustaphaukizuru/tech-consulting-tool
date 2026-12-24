@@ -30,7 +30,8 @@ const timeSchema = z.object({
   billable: z.boolean().default(true),
   rateCents: z.coerce.number().int().min(0).optional().nullable(),
 })
-type TimeValues = z.infer<typeof timeSchema>
+type TimeInput = z.input<typeof timeSchema>
+type TimeValues = z.output<typeof timeSchema>
 
 export default function ProjectDetail() {
   const { id: idParam } = useParams<{ id: string }>()
@@ -254,7 +255,7 @@ function TimeSection({ projectId, entries, isLoading }: {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<TimeValues>({
+  } = useForm<TimeInput, unknown, TimeValues>({
     resolver: zodResolver(timeSchema),
     defaultValues: { minutes: 60, workDate: today, billable: true },
   })

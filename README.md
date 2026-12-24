@@ -4,6 +4,15 @@
 
 A full-stack consulting management platform — Spring Boot 3.4 + React 18 + PostgreSQL — designed to track clients, projects, tasks, and billable hours.
 
+
+![Dashboard with project counts, hours logged and recent projects](docs/screenshots/dashboard.png)
+
+| Projects | Project detail |
+|---|---|
+| ![Project list](docs/screenshots/projects.png) | ![Tasks, time and revenue for one project](docs/screenshots/project-detail.png) |
+
+*The people, companies and figures in these screenshots are invented.*
+
 ---
 
 ## 📦 Tech Stack
@@ -34,6 +43,7 @@ The previous version had a critical role-spoofing bug — any visitor could self
 - **Registration always assigns `CLIENT`** — backend ignores any `role` field; frontend doesn't expose one.
 - **Method-level authorization** — every protected controller uses `@PreAuthorize`.
 - **Ownership checks** — `@projectSecurity.canView/canEdit` ensure CLIENTs only see/edit projects tied to them.
+- **Client records are scoped** — a self-registered account cannot open another account's client record, even by id.
 - **JWT secret must be set in env** — startup fails if `JWT_SECRET` is < 32 bytes.
 - **Access + refresh tokens** — short-lived access (1h), longer refresh (7d), signed HS256 with `iss` claim.
 - **Login rate limiting** — Bucket4j caps `/api/auth/login` at 10 attempts/min per IP.
@@ -122,8 +132,8 @@ Query params on `GET /`: `q`, `status`, `page`, `size`, `sort`.
 
 | Method | Endpoint     | Auth requirement       |
 |--------|--------------|------------------------|
-| GET    | `/`          | Any role               |
-| GET    | `/{id}`      | Any role               |
+| GET    | `/`          | Any role (CLIENT sees only their own) |
+| GET    | `/{id}`      | Any role (CLIENT sees only their own) |
 | POST   | `/`          | `ADMIN` or `CONSULTANT`|
 | PUT    | `/{id}`      | `ADMIN` or `CONSULTANT`|
 | DELETE | `/{id}`      | `ADMIN`                |
@@ -150,7 +160,7 @@ Each user can edit/delete only their own entries; admins can edit any. Project s
 
 ### Prerequisites
 - Java 21+, Maven 3.9+
-- Node.js 20+
+- Node.js 22+
 - Docker Desktop (for Postgres + integration tests)
 
 ### Option A — Docker Compose (recommended)
