@@ -4,6 +4,8 @@
 
 A full-stack consulting management platform — Spring Boot 3.4 + React 18 + PostgreSQL — designed to track clients, projects, tasks, and billable hours.
 
+**[Try the live demo](https://mustaphaukizuru.github.io/tech-consulting-tool/)** with invented data. No sign-up needed.
+
 
 ![Dashboard with project counts, hours logged and recent projects](docs/screenshots/dashboard.png)
 
@@ -206,6 +208,19 @@ cp .env.example .env.local
 npm ci
 npm run dev   # http://localhost:5173
 ```
+
+---
+
+## The live demo
+
+The [live demo](https://mustaphaukizuru.github.io/tech-consulting-tool/) is the real interface with a small in-browser stand-in for the API ([`lib/demo.ts`](frontend/src/lib/demo.ts)). It needs no server, uses invented data and resets on reload. To rebuild it:
+
+```bash
+cd frontend
+VITE_DEMO=true npm run build -- --base=/tech-consulting-tool/
+```
+
+It is served from the `gh-pages` branch.
 
 ---
 

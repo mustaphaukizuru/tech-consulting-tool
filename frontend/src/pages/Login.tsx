@@ -29,7 +29,11 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) })
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    // The public demo has no server, so any details work and these are filled in.
+    defaultValues: import.meta.env.VITE_DEMO === 'true' ? { email: 'demo@demo.example', password: 'demo' } : undefined,
+  })
 
   const onSubmit = handleSubmit(async values => {
     setApiError('')

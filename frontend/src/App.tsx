@@ -15,12 +15,22 @@ import Clients from '@/pages/Clients'
 import ClientDetail from '@/pages/ClientDetail'
 import TimeEntries from '@/pages/TimeEntries'
 
+function DemoBanner() {
+  return (
+    <p className="bg-indigo-500/15 text-indigo-100 text-sm text-center px-4 py-2">
+      Demo with invented data. Try anything: changes stay in this tab and reset when you reload.{' '}
+      <a className="font-semibold underline" href="https://github.com/mustaphaukizuru/tech-consulting-tool">See the code</a>
+    </p>
+  )
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
+            {import.meta.env.VITE_DEMO === 'true' && <DemoBanner />}
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/login" element={<Login />} />
