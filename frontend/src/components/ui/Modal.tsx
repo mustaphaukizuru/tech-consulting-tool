@@ -21,7 +21,7 @@ export default function Modal({ open, onClose, title, children }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -33,12 +33,12 @@ export default function Modal({ open, onClose, title, children }: Props) {
         aria-labelledby="modal-title"
       >
         <div className="flex items-center justify-between mb-5">
-          <h2 id="modal-title" className="text-lg font-bold text-slate-100">{title}</h2>
+          <h2 id="modal-title" className="text-lg font-bold text-ink">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="text-slate-400 hover:text-slate-200 transition-colors"
+            className="text-soft hover:text-ink transition-colors"
           >
             <X size={20} />
           </button>

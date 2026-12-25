@@ -6,7 +6,7 @@ export function Spinner({ size = 18 }: { size?: number }) {
 
 export function FullPageLoading() {
   return (
-    <div className="flex items-center justify-center min-h-[40vh] text-slate-500">
+    <div className="flex items-center justify-center min-h-[40vh] text-muted">
       <Spinner size={28} />
     </div>
   )

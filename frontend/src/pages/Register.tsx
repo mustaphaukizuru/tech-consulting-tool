@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Briefcase, Mail, Lock, User } from 'lucide-react'
+import { Mail, Lock, User } from 'lucide-react'
+import Desk from '@/components/Desk'
+import Logo from '@/components/Logo'
 import { useAuth } from '@/hooks/useAuth'
 import { problemMessage } from '@/lib/api'
 import { Spinner } from '@/components/ui/Spinner'
@@ -40,20 +42,18 @@ export default function Register() {
   })
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4
-                    bg-[radial-gradient(ellipse_at_80%_50%,rgba(99,102,241,0.08),transparent_60%)]">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-indigo-500/15 rounded-2xl mb-4">
-            <Briefcase className="text-indigo-400" size={28} />
-          </div>
-          <h1 className="text-2xl font-bold text-slate-100">Create Account</h1>
-          <p className="text-sm text-slate-500 mt-1">Join the consulting platform</p>
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <aside className="hidden flex-col justify-center gap-10 bg-wine p-16 text-white lg:flex"><Desk /><p className="font-serif text-5xl font-semibold leading-tight tracking-tight">Start your account book</p></aside>
+      <div className="grid place-items-center p-6"><div className="w-full max-w-md">
+        <div className="mb-8">
+          <Logo className="mb-10 text-wine" />
+          <h1 className="title">Create Account</h1>
+          <p className="text-sm text-muted mt-1">Your projects, clients and hours in one book.</p>
         </div>
 
         <form onSubmit={onSubmit} className="card space-y-4">
           {apiError && (
-            <div role="alert" className="text-sm text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-md p-3">
+            <div role="alert" className="text-sm text-bad bg-bad/10 border border-bad/30 rounded-md p-3">
               {apiError}
             </div>
           )}
@@ -71,17 +71,17 @@ export default function Register() {
                  autoComplete="new-password" placeholder="At least 8 characters" />
 
           <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-            {isSubmitting ? <><Spinner /> Creating...</> : 'Create Account'}
+            {isSubmitting ? <><Spinner /> Creating…</> : 'Create Account'}
           </button>
 
-          <p className="text-center text-sm text-slate-500">
+          <p className="text-center text-sm text-muted">
             Already have an account?{' '}
-            <Link to="/login" className="text-indigo-400 hover:text-indigo-300 font-medium">
+            <Link to="/login" className="text-wine hover:text-wine font-medium">
               Sign in
             </Link>
           </p>
         </form>
-      </div>
+      </div></div>
     </div>
   )
 }
@@ -102,7 +102,7 @@ function Field({
     <div>
       <label htmlFor={id} className="form-label">{label}</label>
       <div className="relative">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">{icon}</span>
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">{icon}</span>
         <input
           id={id}
           type={type}

@@ -66,8 +66,8 @@ export default function ProjectDetail() {
   if (projectQ.isLoading) return <FullPageLoading />
   if (projectQ.error || !projectQ.data) {
     return (
-      <div className="p-8 max-w-4xl mx-auto">
-        <p className="text-rose-400">{problemMessage(projectQ.error, 'Project not found')}</p>
+      <div className="page">
+        <p className="text-bad">{problemMessage(projectQ.error, 'Project not found')}</p>
       </div>
     )
   }
@@ -76,20 +76,20 @@ export default function ProjectDetail() {
   const summary = summaryQ.data
 
   return (
-    <div className="p-8 max-w-5xl mx-auto">
-      <Link to="/projects" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-slate-200 mb-4">
+    <div className="page">
+      <Link to="/projects" className="inline-flex items-center gap-1 text-sm text-soft hover:text-ink mb-4">
         <ArrowLeft size={14} /> Projects
       </Link>
 
       <header className="mb-6">
         <div className="flex items-center gap-3 mb-2">
-          <h1 className="text-2xl font-bold text-slate-100">{project.title}</h1>
+          <h1 className="title">{project.title}</h1>
           <ProjectStatusBadge status={project.status} />
         </div>
-        {project.description && <p className="text-slate-400">{project.description}</p>}
-        <div className="text-sm text-slate-500 mt-2 flex gap-4 flex-wrap">
-          {project.clientName && <span>Client: <span className="text-slate-300">{project.clientName}</span></span>}
-          {project.consultantName && <span>Consultant: <span className="text-slate-300">{project.consultantName}</span></span>}
+        {project.description && <p className="text-soft">{project.description}</p>}
+        <div className="text-sm text-muted mt-2 flex gap-4 flex-wrap">
+          {project.clientName && <span>Client: <span className="text-body">{project.clientName}</span></span>}
+          {project.consultantName && <span>Consultant: <span className="text-body">{project.consultantName}</span></span>}
         </div>
       </header>
 
@@ -99,6 +99,13 @@ export default function ProjectDetail() {
           <SummaryStat label="Billable" value={formatMinutes(summary.billableMinutes)} />
           <SummaryStat label="Revenue" value={formatCents(summary.totalRevenueCents)} />
         </div>
+      )}
+
+      {summary && !!project.budgetCents && (
+        <section className="card mb-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="font-serif text-2xl font-semibold">Budget</h2><p className="text-soft">{formatCents(summary.totalRevenueCents)} of {formatCents(project.budgetCents)}</p></div>
+          <div className="mt-4 h-4 overflow-hidden rounded-full bg-wine-pale"><div className={summary.totalRevenueCents > project.budgetCents ? 'h-full bg-bad' : 'h-full bg-wine'} style={{ width: `${Math.min(100, (summary.totalRevenueCents / project.budgetCents) * 100)}%` }} /></div>
+        </section>
       )}
 
       <TasksSection projectId={id} tasks={tasksQ.data?.content ?? []} isLoading={tasksQ.isLoading} canEdit={canEdit} />
@@ -111,8 +118,8 @@ export default function ProjectDetail() {
 function SummaryStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="card">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-xl font-bold text-slate-100 mt-1">{value}</div>
+      <div className="text-soft">{label}</div>
+      <div className="font-serif text-3xl font-semibold mt-1">{value}</div>
     </div>
   )
 }
@@ -152,7 +159,7 @@ function TasksSection({ projectId, tasks, isLoading, canEdit }: {
   return (
     <section className="mb-8">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
           <CheckCircle2 size={18} /> Tasks
         </h2>
         {canEdit && (
@@ -162,25 +169,25 @@ function TasksSection({ projectId, tasks, isLoading, canEdit }: {
         )}
       </div>
 
-      <div className="card p-0 overflow-hidden">
+      <div className="card p-0 overflow-x-auto">
         {isLoading ? (
-          <div className="p-4 text-slate-500"><Spinner /></div>
+          <div className="p-4 text-muted"><Spinner /></div>
         ) : tasks.length === 0 ? (
           <EmptyState icon={CheckCircle2} title="No tasks" description="Break this project into actionable tasks." />
         ) : (
-          <ul className="divide-y divide-slate-800/60">
+          <ul className="divide-y divide-line/60">
             {tasks.map(t => (
               <li key={t.id} className="px-4 py-3 flex items-center gap-3">
                 <TaskStatusBadge status={t.status} />
                 <div className="flex-1 min-w-0">
-                  <div className="font-medium text-slate-100">{t.title}</div>
-                  {t.description && <div className="text-xs text-slate-500 truncate">{t.description}</div>}
+                  <div className="font-medium text-ink">{t.title}</div>
+                  {t.description && <div className="text-xs text-muted truncate">{t.description}</div>}
                 </div>
-                <div className="text-xs text-slate-500 hidden sm:block">{t.assigneeName ?? '—'}</div>
-                <div className="text-xs text-slate-500 hidden sm:block">{formatDate(t.dueDate)}</div>
+                <div className="text-xs text-muted hidden sm:block">{t.assigneeName ?? 'None'}</div>
+                <div className="text-xs text-muted hidden sm:block">{formatDate(t.dueDate)}</div>
                 {canEdit && (
                   <button onClick={() => remove.mutate(t.id)} aria-label="Delete task"
-                          className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10">
+                          className="p-1.5 rounded-md text-bad hover:bg-bad/10">
                     <Trash2 size={14} />
                   </button>
                 )}
@@ -263,7 +270,7 @@ function TimeSection({ projectId, entries, isLoading }: {
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
           <Clock size={18} /> Time Entries
         </h2>
         <button onClick={() => setOpen(true)} className="btn-secondary">
@@ -271,15 +278,15 @@ function TimeSection({ projectId, entries, isLoading }: {
         </button>
       </div>
 
-      <div className="card p-0 overflow-hidden">
+      <div className="card p-0 overflow-x-auto">
         {isLoading ? (
-          <div className="p-4 text-slate-500"><Spinner /></div>
+          <div className="p-4 text-muted"><Spinner /></div>
         ) : entries.length === 0 ? (
           <EmptyState icon={Clock} title="No time logged" description="Track time as you work on this project." />
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line text-sm text-muted">
                 <th className="text-left px-4 py-3 font-semibold">Date</th>
                 <th className="text-left px-4 py-3 font-semibold">User</th>
                 <th className="text-left px-4 py-3 font-semibold">Duration</th>
@@ -288,19 +295,19 @@ function TimeSection({ projectId, entries, isLoading }: {
                 <th className="w-12" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-line/60">
               {entries.map(e => (
-                <tr key={e.id} className="hover:bg-slate-800/30">
-                  <td className="px-4 py-3 text-slate-300">{formatDate(e.workDate)}</td>
-                  <td className="px-4 py-3 text-slate-400">{e.userName}</td>
-                  <td className="px-4 py-3 font-medium text-slate-200">{formatMinutes(e.minutes)}</td>
-                  <td className="px-4 py-3 text-slate-400 max-w-md truncate">{e.description ?? '—'}</td>
+                <tr key={e.id} className="hover:bg-line/30">
+                  <td className="px-4 py-3 text-body">{formatDate(e.workDate)}</td>
+                  <td className="px-4 py-3 text-soft">{e.userName}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{formatMinutes(e.minutes)}</td>
+                  <td className="px-4 py-3 text-soft max-w-md truncate">{e.description ?? 'None'}</td>
                   <td className="px-4 py-3">
                     {e.billable ? <span className="badge badge-completed">Yes</span> : <span className="badge badge-todo">No</span>}
                   </td>
                   <td className="px-4 py-3">
                     <button onClick={() => remove.mutate(e.id)} aria-label="Delete entry"
-                            className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10">
+                            className="p-1.5 rounded-md text-bad hover:bg-bad/10">
                       <Trash2 size={14} />
                     </button>
                   </td>
@@ -330,8 +337,8 @@ function TimeSection({ projectId, entries, isLoading }: {
             <textarea className="input min-h-[60px]" {...register('description')} placeholder="What did you work on?" />
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="inline-flex items-center gap-2 text-sm text-slate-300">
-              <input type="checkbox" {...register('billable')} className="accent-indigo-500" />
+            <label className="inline-flex items-center gap-2 text-sm text-body">
+              <input type="checkbox" {...register('billable')} className="accent-wine" />
               Billable
             </label>
             <div>

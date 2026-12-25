@@ -67,11 +67,11 @@ export default function Clients() {
   const clients = query.data?.content ?? []
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
+    <div className="page">
       <header className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100">Clients</h1>
-          <p className="text-sm text-slate-500 mt-1">Companies you're consulting for</p>
+          <h1 className="title">Clients</h1>
+          <p className="text-sm text-muted mt-1">The companies you work with, and who to call in each one.</p>
         </div>
         {canManage && (
           <button onClick={openCreate} className="btn-primary">
@@ -81,7 +81,7 @@ export default function Clients() {
       </header>
 
       <div className="relative mb-4">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="search"
           placeholder="Search company or contact…"
@@ -91,40 +91,40 @@ export default function Clients() {
         />
       </div>
 
-      <div className="card p-0 overflow-hidden">
+      <div className="card p-0 overflow-x-auto">
         {clients.length === 0 ? (
           <EmptyState icon={Users} title="No clients yet" description="Add your first client to start tracking projects." />
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line text-sm text-muted">
                 <th className="text-left px-4 py-3 font-semibold">Company</th>
                 <th className="text-left px-4 py-3 font-semibold">Contact</th>
                 <th className="text-left px-4 py-3 font-semibold">Email</th>
                 <th className="text-right px-4 py-3 font-semibold w-32">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-line/60">
               {clients.map(c => (
-                <tr key={c.id} className="hover:bg-slate-800/30">
+                <tr key={c.id} className="hover:bg-line/30">
                   <td className="px-4 py-3">
-                    <Link to={`/clients/${c.id}`} className="font-medium text-slate-100 hover:text-indigo-300">
+                    <Link to={`/clients/${c.id}`} className="font-medium text-ink hover:text-wine">
                       {c.companyName}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-slate-400">{c.contactName ?? '—'}</td>
-                  <td className="px-4 py-3 text-slate-400">{c.contactEmail ?? '—'}</td>
+                  <td className="px-4 py-3 text-soft">{c.contactName ?? 'None'}</td>
+                  <td className="px-4 py-3 text-soft">{c.contactEmail ?? 'None'}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2 justify-end">
                       {canManage && (
                         <button onClick={() => openEdit(c)} aria-label="Edit"
-                                className="p-1.5 rounded-md text-indigo-400 hover:bg-indigo-500/10">
+                                className="p-1.5 rounded-md text-wine hover:bg-wine/10">
                           <Pencil size={14} />
                         </button>
                       )}
                       {hasRole('ADMIN') && (
                         <button onClick={() => onDelete(c)} aria-label="Delete"
-                                className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10">
+                                className="p-1.5 rounded-md text-bad hover:bg-bad/10">
                           <Trash2 size={14} />
                         </button>
                       )}
@@ -183,7 +183,7 @@ function ClientFormModal({ open, onClose, initial, isSubmitting, errorMessage, o
     <Modal open={open} onClose={() => { onClose(); reset() }} title={initial ? 'Edit Client' : 'New Client'}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         {errorMessage && (
-          <div role="alert" className="text-sm text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-md p-3">
+          <div role="alert" className="text-sm text-bad bg-bad/10 border border-bad/30 rounded-md p-3">
             {errorMessage}
           </div>
         )}

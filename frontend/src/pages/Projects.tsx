@@ -90,11 +90,11 @@ export default function Projects() {
   const projects = query.data?.content ?? []
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
+    <div className="page">
       <header className="flex items-center justify-between mb-6 gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100">Projects</h1>
-          <p className="text-sm text-slate-500 mt-1">Manage all consulting engagements</p>
+          <h1 className="title">Projects</h1>
+          <p className="text-sm text-muted mt-1">Everything you sold, from the first call to the handover.</p>
         </div>
         {canCreate && (
           <button onClick={openCreate} className="btn-primary">
@@ -105,7 +105,7 @@ export default function Projects() {
 
       <div className="flex gap-3 mb-4 flex-wrap">
         <div className="relative flex-1 min-w-[240px]">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={search}
@@ -127,13 +127,13 @@ export default function Projects() {
         </select>
       </div>
 
-      <div className="card p-0 overflow-hidden">
+      <div className="card p-0 overflow-x-auto">
         {projects.length === 0 ? (
           <EmptyState icon={FolderOpen} title="No projects" description="Try adjusting your filters or create one." />
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line text-sm text-muted">
                 <th className="text-left px-4 py-3 font-semibold">Title</th>
                 <th className="text-left px-4 py-3 font-semibold">Client</th>
                 <th className="text-left px-4 py-3 font-semibold">Status</th>
@@ -144,29 +144,29 @@ export default function Projects() {
               {projects.map((p, i) => (
                 <tr
                   key={p.id}
-                  className={i < projects.length - 1 ? 'border-b border-slate-800/50 hover:bg-slate-800/30' : 'hover:bg-slate-800/30'}
+                  className={i < projects.length - 1 ? 'border-b border-line/50 hover:bg-line/30' : 'hover:bg-line/30'}
                 >
                   <td className="px-4 py-3">
-                    <Link to={`/projects/${p.id}`} className="font-medium text-slate-100 hover:text-indigo-300">
+                    <Link to={`/projects/${p.id}`} className="font-medium text-ink hover:text-wine">
                       {p.title}
                     </Link>
                     {p.description && (
-                      <div className="text-xs text-slate-500 truncate max-w-md mt-0.5">{p.description}</div>
+                      <div className="text-xs text-muted truncate max-w-md mt-0.5">{p.description}</div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-slate-400">{p.clientName ?? '—'}</td>
+                  <td className="px-4 py-3 text-soft">{p.clientName ?? 'None'}</td>
                   <td className="px-4 py-3"><ProjectStatusBadge status={p.status} /></td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2 justify-end">
                       {canCreate && (
                         <button onClick={() => openEdit(p)} aria-label="Edit"
-                                className="p-1.5 rounded-md text-indigo-400 hover:bg-indigo-500/10">
+                                className="p-1.5 rounded-md text-wine hover:bg-wine/10">
                           <Pencil size={14} />
                         </button>
                       )}
                       {hasRole('ADMIN') && (
                         <button onClick={() => onDelete(p)} aria-label="Delete"
-                                className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10">
+                                className="p-1.5 rounded-md text-bad hover:bg-bad/10">
                           <Trash2 size={14} />
                         </button>
                       )}
@@ -227,7 +227,7 @@ function ProjectFormModal({ open, onClose, initial, clients, isSubmitting, error
     <Modal open={open} onClose={() => { onClose(); reset() }} title={initial ? 'Edit Project' : 'New Project'}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {errorMessage && (
-          <div role="alert" className="text-sm text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-md p-3">
+          <div role="alert" className="text-sm text-bad bg-bad/10 border border-bad/30 rounded-md p-3">
             {errorMessage}
           </div>
         )}
@@ -253,7 +253,7 @@ function ProjectFormModal({ open, onClose, initial, clients, isSubmitting, error
           <div>
             <label className="form-label">Client</label>
             <select className="input" {...register('clientId')}>
-              <option value="">— None —</option>
+              <option value="">No client</option>
               {clients.map(c => <option key={c.id} value={c.id}>{c.companyName}</option>)}
             </select>
           </div>

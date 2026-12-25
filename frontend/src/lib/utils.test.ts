@@ -17,8 +17,12 @@ it('formats cents as dollars', () => {
   expect(formatCents(150050)).toBe('$1,500.50')
 })
 
-it('shows a dash when there is no date', () => {
-  expect(formatDate(null)).toBe('—')
+it('says when there is no date', () => {
+  expect(formatDate(null)).toBe('No date')
+})
+
+it('keeps a calendar day on the same day in any time zone', () => {
+  expect(formatDate('2026-12-24')).toBe('Dec 24')
 })
 
 describe('problemMessage', () => {

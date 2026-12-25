@@ -17,7 +17,7 @@ import TimeEntries from '@/pages/TimeEntries'
 
 function DemoBanner() {
   return (
-    <p className="bg-indigo-500/15 text-indigo-100 text-sm text-center px-4 py-2">
+    <p className="bg-apricot-pale text-ink text-sm text-center px-4 py-2">
       Demo with invented data. Try anything: changes stay in this tab and reset when you reload.{' '}
       <a className="font-semibold underline" href="https://github.com/mustaphaukizuru/tech-consulting-tool">See the code</a>
     </p>

@@ -1,47 +1,41 @@
+@font-face { font-family: Newsreader; src: url(./assets/Newsreader.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Hanken; src: url(./assets/Hanken.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html, body, #root {
-    height: 100%;
-  }
-  body {
-    @apply bg-slate-950 text-slate-100 font-sans antialiased;
-  }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { @apply bg-slate-900; }
-  ::-webkit-scrollbar-thumb { @apply bg-indigo-500 rounded-sm; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-page text-ink font-sans antialiased; }
+  :focus-visible { outline: 3px solid #ff9a62; outline-offset: 2px; border-radius: 4px; }
 }
 
 @layer components {
-  .card {
-    @apply bg-slate-900 border border-slate-800 rounded-xl p-6 transition-colors hover:border-indigo-500/40;
-  }
+  .page { @apply max-w-6xl mx-auto px-5 py-8 sm:px-8 sm:py-11; }
+  .title { @apply font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink; }
+  .card { @apply bg-card border border-line rounded-2xl p-6; }
   .input {
-    @apply w-full bg-slate-950 border border-slate-800 rounded-md px-3 py-2 text-slate-100
-           placeholder:text-slate-500 focus:outline-none focus:border-indigo-500
-           focus:ring-1 focus:ring-indigo-500 transition-colors;
+    @apply w-full min-h-[44px] bg-card border border-edge rounded-lg px-3 py-2 text-ink placeholder:text-muted
+           focus:outline-none focus:border-wine focus:ring-2 focus:ring-apricot transition-colors;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium
-           transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-950
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg px-4 py-2 font-semibold transition-colors
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
-  .btn-primary { @apply btn bg-indigo-500 hover:bg-indigo-600 text-white focus:ring-indigo-500; }
-  .btn-secondary { @apply btn bg-transparent border border-slate-700 hover:bg-slate-800 text-slate-200 focus:ring-slate-500; }
-  .btn-danger { @apply btn bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 focus:ring-rose-500; }
-  .btn-ghost { @apply btn bg-transparent hover:bg-slate-800 text-slate-300; }
+  .btn-primary { @apply btn bg-wine hover:bg-wine-dark text-white; }
+  .btn-secondary { @apply btn bg-card border border-edge hover:bg-wine-pale text-ink; }
+  .btn-danger { @apply btn bg-bad/10 hover:bg-bad/20 text-bad; }
+  .btn-ghost { @apply btn bg-transparent hover:bg-wine-pale text-body; }
 
-  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
-  .badge-pending   { @apply bg-amber-500/10 text-amber-400; }
-  .badge-progress  { @apply bg-indigo-500/10 text-indigo-300; }
-  .badge-completed { @apply bg-emerald-500/10 text-emerald-400; }
-  .badge-cancelled { @apply bg-rose-500/10 text-rose-400; }
-  .badge-todo      { @apply bg-slate-500/10 text-slate-300; }
-  .badge-done      { @apply bg-emerald-500/10 text-emerald-400; }
-  .badge-blocked   { @apply bg-rose-500/10 text-rose-400; }
-
-  .form-label { @apply block text-xs font-medium text-slate-400 mb-1; }
-  .form-error { @apply mt-1 text-xs text-rose-400; }
+  .badge { @apply inline-flex items-center px-3 py-0.5 rounded-full text-sm font-semibold whitespace-nowrap; }
+  .badge-pending { @apply bg-warn/10 text-warn; }
+  .badge-progress { @apply bg-wine-pale text-wine; }
+  .badge-completed, .badge-done { @apply bg-good/10 text-good; }
+  .badge-cancelled, .badge-blocked { @apply bg-bad/10 text-bad; }
+  .badge-todo { @apply bg-line text-soft; }
+  .form-label { @apply block text-sm font-semibold text-soft mb-1; }
+  .form-error { @apply mt-1 text-sm text-bad; }
+  /* The ruled lines of an account book */
+  .ledger { background-image: repeating-linear-gradient(transparent 0 35px, #f3e9ec 35px 36px); }
 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,15 +1,20 @@
-# Tech Consulting Tool
+# Jornal
 
-**Built by [Mustapha Ukizuru](https://mustaphaukizuru.com)**
+![Jornal logo](frontend/public/icon.svg)
 
-I built this to keep a consulting practice in one place: clients, projects, tasks and billable hours. It runs on Spring Boot 3.4, React 18 and PostgreSQL.
+An account book for consultants who bill by the hour: clients, projects, tasks and time. "Jornal" is Spanish for a day's work and its pay. It runs on Spring Boot 3.4, React 18 and PostgreSQL.
 
 **[Try the live demo](https://mustaphaukizuru.github.io/tech-consulting-tool/)** with invented data. No sign-up needed.
 
-![Dashboard with project counts, hours logged and recent projects](docs/screenshots/dashboard.png)
+![Overview: earnings, billable share and the last two weeks](docs/screenshots/home.png)
 
-| Projects | Project detail |
+| Project | Hours |
 |---|---|
+| ![A project with its budget, tasks and hours](docs/screenshots/project.png) | ![Hours by day](docs/screenshots/hours.png) |
+
+*Jornal is a sample brand that I designed for this project. The people, companies and figures are invented.*
+
+---|---|
 | ![Project list](docs/screenshots/projects.png) | ![Tasks, time and revenue for one project](docs/screenshots/project-detail.png) |
 
 *The people, companies and figures in these screenshots are invented.*

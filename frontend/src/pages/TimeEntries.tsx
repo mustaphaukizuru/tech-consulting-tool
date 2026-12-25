@@ -4,6 +4,7 @@ import { Clock } from 'lucide-react'
 import { timeEntriesService } from '@/services/time-entries.service'
 import { FullPageLoading } from '@/components/ui/Spinner'
 import EmptyState from '@/components/ui/EmptyState'
+import HoursChart from '@/components/HoursChart'
 import { formatMinutes, formatDate, formatCents } from '@/lib/utils'
 
 export default function TimeEntries() {
@@ -22,10 +23,10 @@ export default function TimeEntries() {
     .reduce((s, e) => s + Math.round((e.minutes * (e.rateCents ?? 0)) / 60), 0)
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
+    <div className="page">
       <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-100">My Time</h1>
-        <p className="text-sm text-slate-500 mt-1">All hours you've logged across projects</p>
+        <h1 className="title">Hours</h1>
+        <p className="text-sm text-muted mt-1">Every hour you logged, on every project.</p>
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
@@ -34,7 +35,9 @@ export default function TimeEntries() {
         <Stat label="Revenue" value={formatCents(revenue)} />
       </div>
 
-      <div className="card p-0 overflow-hidden">
+      <section className="card mb-6"><h2 className="mb-5 font-serif text-2xl font-semibold">Your last two weeks</h2><HoursChart entries={entries} /></section>
+
+      <div className="card p-0 overflow-x-auto">
         {entries.length === 0 ? (
           <EmptyState
             icon={Clock}
@@ -44,7 +47,7 @@ export default function TimeEntries() {
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-line text-sm text-muted">
                 <th className="text-left px-4 py-3 font-semibold">Date</th>
                 <th className="text-left px-4 py-3 font-semibold">Project</th>
                 <th className="text-left px-4 py-3 font-semibold">Duration</th>
@@ -52,17 +55,17 @@ export default function TimeEntries() {
                 <th className="text-left px-4 py-3 font-semibold">Billable</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-line/60">
               {entries.map(e => (
-                <tr key={e.id} className="hover:bg-slate-800/30">
-                  <td className="px-4 py-3 text-slate-300">{formatDate(e.workDate)}</td>
+                <tr key={e.id} className="hover:bg-line/30">
+                  <td className="px-4 py-3 text-body">{formatDate(e.workDate)}</td>
                   <td className="px-4 py-3">
-                    <Link to={`/projects/${e.projectId}`} className="text-slate-100 hover:text-indigo-300 font-medium">
+                    <Link to={`/projects/${e.projectId}`} className="text-ink hover:text-wine font-medium">
                       {e.projectTitle}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-200">{formatMinutes(e.minutes)}</td>
-                  <td className="px-4 py-3 text-slate-400 max-w-md truncate">{e.description ?? '—'}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{formatMinutes(e.minutes)}</td>
+                  <td className="px-4 py-3 text-soft max-w-md truncate">{e.description ?? 'None'}</td>
                   <td className="px-4 py-3">
                     {e.billable ? <span className="badge badge-completed">Yes</span> : <span className="badge badge-todo">No</span>}
                   </td>
@@ -79,8 +82,8 @@ export default function TimeEntries() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="card">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-xl font-bold text-slate-100 mt-1">{value}</div>
+      <div className="text-soft">{label}</div>
+      <div className="font-serif text-3xl font-semibold mt-1">{value}</div>
     </div>
   )
 }

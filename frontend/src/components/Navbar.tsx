@@ -1,13 +1,14 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { LogOut } from 'lucide-react'
+import Logo from '@/components/Logo'
 import { useAuth } from '@/hooks/useAuth'
-import { Briefcase, LayoutDashboard, FolderKanban, Users, Clock, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/projects', label: 'Projects', icon: FolderKanban },
-  { to: '/clients', label: 'Clients', icon: Users },
-  { to: '/time', label: 'Time', icon: Clock },
+  { to: '/dashboard', label: 'Overview' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/clients', label: 'Clients' },
+  { to: '/time', label: 'Hours' },
 ]
 
 export default function Navbar() {
@@ -20,46 +21,21 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-40 h-16 bg-slate-900 border-b border-slate-800 px-6 flex items-center justify-between">
-      <Link to="/dashboard" className="flex items-center gap-2">
-        <Briefcase className="text-indigo-400" size={22} />
-        <span className="text-base font-bold text-slate-100">ConsultHub</span>
-      </Link>
-
-      <div className="flex gap-1">
-        {links.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              cn(
-                'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors',
-                isActive
-                  ? 'bg-indigo-500/10 text-indigo-300'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800',
-              )
-            }
-          >
-            <Icon size={16} />
-            {label}
-          </NavLink>
-        ))}
-      </div>
-
-      <div className="flex items-center gap-3">
-        <div className="text-right">
-          <div className="text-sm font-medium text-slate-100">{user?.fullName}</div>
-          <div className="text-xs text-slate-500">{user?.role}</div>
+    <header className="sticky top-0 z-40 bg-wine text-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 pt-3 sm:px-8 md:flex-nowrap md:pt-0">
+        <Link to="/dashboard" aria-label="Jornal, overview"><Logo /></Link>
+        <nav aria-label="Main" className="order-3 -mx-1 flex w-full overflow-x-auto md:order-none md:w-auto md:flex-1 md:justify-center">
+          {links.map(({ to, label }) => (
+            <NavLink key={to} to={to} className={({ isActive }) => cn('flex min-h-[48px] items-center border-b-4 px-3 font-medium transition-colors sm:px-4 md:min-h-[72px]', isActive ? 'border-apricot text-white' : 'border-transparent text-[#ecd3dc] hover:text-white')}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <span className="hidden text-[#ecd3dc] sm:inline">{user?.fullName}</span>
+          <button type="button" onClick={handleLogout} aria-label="Sign out" className="grid h-11 w-11 place-items-center rounded-lg hover:bg-wine-dark"><LogOut size={20} /></button>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          aria-label="Sign out"
-          className="p-2 rounded-md border border-slate-800 text-rose-400 hover:bg-rose-500/10 transition-colors"
-        >
-          <LogOut size={16} />
-        </button>
       </div>
-    </nav>
+    </header>
   )
 }

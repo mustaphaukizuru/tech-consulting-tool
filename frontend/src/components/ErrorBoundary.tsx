@@ -26,14 +26,14 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       if (this.props.fallback) return this.props.fallback(this.state.error, this.reset)
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-100 p-6">
-          <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-xl p-6">
+        <div className="min-h-screen flex items-center justify-center bg-page text-ink p-6">
+          <div className="max-w-md w-full bg-card border border-line rounded-xl p-6">
             <h1 className="text-xl font-semibold mb-2">Something went wrong</h1>
-            <p className="text-sm text-slate-400 mb-4 break-words">{this.state.error.message}</p>
+            <p className="text-sm text-soft mb-4 break-words">{this.state.error.message}</p>
             <button
               type="button"
               onClick={this.reset}
-              className="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 rounded-md text-white font-medium"
+              className="px-4 py-2 bg-wine hover:bg-wine-dark rounded-md text-white font-medium"
             >
               Try again
             </button>

@@ -17,42 +17,42 @@ export default function ClientDetail() {
 
   if (query.isLoading) return <FullPageLoading />
   if (query.error || !query.data) {
-    return <div className="p-8 max-w-4xl mx-auto text-rose-400">{problemMessage(query.error, 'Client not found')}</div>
+    return <div className="p-8 max-w-4xl mx-auto text-bad">{problemMessage(query.error, 'Client not found')}</div>
   }
   const c = query.data
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
-      <Link to="/clients" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-slate-200 mb-4">
+    <div className="page">
+      <Link to="/clients" className="inline-flex items-center gap-1 text-sm text-soft hover:text-ink mb-4">
         <ArrowLeft size={14} /> Clients
       </Link>
 
       <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-100">{c.companyName}</h1>
-        {c.contactName && <p className="text-slate-400 mt-1">{c.contactName}</p>}
+        <h1 className="title">{c.companyName}</h1>
+        {c.contactName && <p className="text-soft mt-1">{c.contactName}</p>}
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         {c.contactEmail && (
           <div className="card flex items-center gap-3">
-            <Mail size={18} className="text-indigo-400" />
-            <a href={`mailto:${c.contactEmail}`} className="text-slate-100 hover:text-indigo-300">{c.contactEmail}</a>
+            <Mail size={18} className="text-wine" />
+            <a href={`mailto:${c.contactEmail}`} className="text-ink hover:text-wine">{c.contactEmail}</a>
           </div>
         )}
         {c.contactPhone && (
           <div className="card flex items-center gap-3">
-            <Phone size={18} className="text-indigo-400" />
-            <span className="text-slate-100">{c.contactPhone}</span>
+            <Phone size={18} className="text-wine" />
+            <span className="text-ink">{c.contactPhone}</span>
           </div>
         )}
       </div>
 
       {c.notes && (
         <div className="card">
-          <h2 className="text-sm font-semibold text-slate-200 flex items-center gap-2 mb-3">
+          <h2 className="text-sm font-semibold text-ink flex items-center gap-2 mb-3">
             <FileText size={16} /> Notes
           </h2>
-          <p className="text-slate-300 whitespace-pre-wrap">{c.notes}</p>
+          <p className="text-body whitespace-pre-wrap">{c.notes}</p>
         </div>
       )}
     </div>

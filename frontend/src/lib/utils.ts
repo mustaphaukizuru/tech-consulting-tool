@@ -17,7 +17,8 @@ export function formatCents(cents: number): string {
 }
 
 export function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '—'
-  const d = new Date(iso)
-  return d.toLocaleDateString()
+  if (!iso) return 'No date'
+  // A date without a time is a calendar day, not midnight in London
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso)
+  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 }
