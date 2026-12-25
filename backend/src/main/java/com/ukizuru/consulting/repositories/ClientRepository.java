@@ -15,10 +15,10 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
 
     @Query("""
         SELECT c FROM Client c
-        WHERE :q IS NULL
-           OR LOWER(c.companyName) LIKE LOWER(CONCAT('%', :q, '%'))
-           OR LOWER(c.contactName) LIKE LOWER(CONCAT('%', :q, '%'))
-           OR LOWER(c.contactEmail) LIKE LOWER(CONCAT('%', :q, '%'))
+        WHERE CAST(:q AS string) IS NULL
+           OR LOWER(c.companyName) LIKE LOWER(CONCAT('%', CAST(:q AS string), '%'))
+           OR LOWER(c.contactName) LIKE LOWER(CONCAT('%', CAST(:q AS string), '%'))
+           OR LOWER(c.contactEmail) LIKE LOWER(CONCAT('%', CAST(:q AS string), '%'))
     """)
     Page<Client> search(@Param("q") String q, Pageable pageable);
 }

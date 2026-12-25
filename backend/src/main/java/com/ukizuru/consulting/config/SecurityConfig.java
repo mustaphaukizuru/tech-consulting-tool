@@ -95,10 +95,9 @@ public class SecurityConfig {
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
-        // Spring Security 6.4+: prefer the constructor that takes UserDetailsService;
-        // no-arg constructor + setter is deprecated.
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-        provider.setPasswordEncoder(passwordEncoder());
+        // Spring Security 6.4 has no UserDetailsService constructor (that arrives in 6.5).
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(passwordEncoder());
+        provider.setUserDetailsService(userDetailsService);
         provider.setHideUserNotFoundExceptions(true);
         return provider;
     }

@@ -33,7 +33,14 @@ public class ClientService {
 
     @Transactional(readOnly = true)
     public ClientDto.Response getById(Long id) {
-        return toResponse(findById(id));
+        Client client = findById(id);
+        boolean isStaff = currentUser.hasRole(User.Role.ADMIN) || currentUser.hasRole(User.Role.CONSULTANT);
+        boolean isOwner = client.getOwner() != null && client.getOwner().getId().equals(currentUser.id());
+        if (!isStaff && !isOwner) {
+            // Same answer as a missing record, so ids cannot be probed.
+            throw new NotFoundException("Client", id);
+        }
+        return toResponse(client);
     }
 
     @Transactional

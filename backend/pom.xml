@@ -23,7 +23,7 @@
     <springdoc.version>2.7.0</springdoc.version>
     <bucket4j.version>8.14.0</bucket4j.version>
     <mapstruct.version>1.6.3</mapstruct.version>
-    <testcontainers.version>1.20.4</testcontainers.version>
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>

@@ -23,7 +23,8 @@ const projectSchema = z.object({
   clientId: z.coerce.number().int().positive().optional().nullable(),
 })
 
-type FormValues = z.infer<typeof projectSchema>
+type FormInput = z.input<typeof projectSchema>
+type FormValues = z.output<typeof projectSchema>
 
 export default function Projects() {
   const { hasRole } = useAuth()
@@ -210,7 +211,7 @@ function ProjectFormModal({ open, onClose, initial, clients, isSubmitting, error
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(projectSchema),
     values: initial
       ? {

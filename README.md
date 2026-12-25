@@ -1,12 +1,22 @@
-# 🚀 Tech Consulting Tool
+# Tech Consulting Tool
 
 **Built by [Mustapha Ukizuru](https://mustaphaukizuru.com)**
 
-A full-stack consulting management platform — Spring Boot 3.4 + React 18 + PostgreSQL — designed to track clients, projects, tasks, and billable hours.
+I built this to keep a consulting practice in one place: clients, projects, tasks and billable hours. It runs on Spring Boot 3.4, React 18 and PostgreSQL.
+
+**[Try the live demo](https://mustaphaukizuru.github.io/tech-consulting-tool/)** with invented data. No sign-up needed.
+
+![Dashboard with project counts, hours logged and recent projects](docs/screenshots/dashboard.png)
+
+| Projects | Project detail |
+|---|---|
+| ![Project list](docs/screenshots/projects.png) | ![Tasks, time and revenue for one project](docs/screenshots/project-detail.png) |
+
+*The people, companies and figures in these screenshots are invented.*
 
 ---
 
-## 📦 Tech Stack
+## Tech Stack
 
 | Layer        | Technology                                                |
 |--------------|-----------------------------------------------------------|
@@ -27,25 +37,26 @@ A full-stack consulting management platform — Spring Boot 3.4 + React 18 + Pos
 
 ---
 
-## 🔐 Security highlights (and what was fixed)
+## Security highlights (and what was fixed)
 
-The previous version had a critical role-spoofing bug — any visitor could self-register as ADMIN. That, and several other issues, are now fixed:
+In the first version, any visitor could register as ADMIN. I fixed that and several other issues:
 
-- **Registration always assigns `CLIENT`** — backend ignores any `role` field; frontend doesn't expose one.
-- **Method-level authorization** — every protected controller uses `@PreAuthorize`.
-- **Ownership checks** — `@projectSecurity.canView/canEdit` ensure CLIENTs only see/edit projects tied to them.
-- **JWT secret must be set in env** — startup fails if `JWT_SECRET` is < 32 bytes.
-- **Access + refresh tokens** — short-lived access (1h), longer refresh (7d), signed HS256 with `iss` claim.
-- **Login rate limiting** — Bucket4j caps `/api/auth/login` at 10 attempts/min per IP.
+- **Registration always assigns `CLIENT`**: backend ignores any `role` field; frontend doesn't expose one.
+- **Method-level authorization**: every protected controller uses `@PreAuthorize`.
+- **Ownership checks**: `@projectSecurity.canView/canEdit` ensure CLIENTs only see/edit projects tied to them.
+- **Client records are scoped**: a self-registered account cannot open another account's client record, even by id.
+- **JWT secret must be set in env**: startup fails if `JWT_SECRET` is < 32 bytes.
+- **Access + refresh tokens**: short-lived access (1h), longer refresh (7d), signed HS256 with `iss` claim.
+- **Login rate limiting**: Bucket4j caps `/api/auth/login` at 10 attempts/min per IP.
 - **BCrypt cost 12** for password hashing.
-- **No password leak** — entities never returned directly; all responses go through DTO mappers.
+- **No password leak**: entities never returned directly; all responses go through DTO mappers.
 - **Generic `Invalid credentials`** message on login failure (no info leak).
-- **Flyway migrations** — `ddl-auto=validate` so schema drift can't quietly happen in prod.
+- **Flyway migrations**: `ddl-auto=validate` so schema drift can't quietly happen in prod.
 - **CSP-like nginx headers** + non-root Docker images.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 tech-consulting-tool/
@@ -94,11 +105,11 @@ tech-consulting-tool/
 
 ---
 
-## 🔑 API Endpoints
+## API Endpoints
 
 Full interactive docs available at `http://localhost:8080/swagger-ui.html` once running.
 
-### Auth (`/api/auth`) — public
+### Auth (`/api/auth`), public
 
 | Method | Endpoint    | Description                              |
 |--------|-------------|------------------------------------------|
@@ -106,7 +117,7 @@ Full interactive docs available at `http://localhost:8080/swagger-ui.html` once 
 | POST   | `/login`    | Login → returns access + refresh tokens  |
 | POST   | `/refresh`  | Exchange refresh token for new pair      |
 
-### Projects (`/api/projects`) — authenticated
+### Projects (`/api/projects`), authenticated
 
 | Method | Endpoint            | Auth requirement                                      |
 |--------|---------------------|-------------------------------------------------------|
@@ -118,12 +129,12 @@ Full interactive docs available at `http://localhost:8080/swagger-ui.html` once 
 
 Query params on `GET /`: `q`, `status`, `page`, `size`, `sort`.
 
-### Clients (`/api/clients`) — authenticated
+### Clients (`/api/clients`), authenticated
 
 | Method | Endpoint     | Auth requirement       |
 |--------|--------------|------------------------|
-| GET    | `/`          | Any role               |
-| GET    | `/{id}`      | Any role               |
+| GET    | `/`          | Any role (CLIENT sees only their own) |
+| GET    | `/{id}`      | Any role (CLIENT sees only their own) |
 | POST   | `/`          | `ADMIN` or `CONSULTANT`|
 | PUT    | `/{id}`      | `ADMIN` or `CONSULTANT`|
 | DELETE | `/{id}`      | `ADMIN`                |
@@ -146,14 +157,14 @@ Each user can edit/delete only their own entries; admins can edit any. Project s
 
 ---
 
-## 🖥️ Local Development
+## Local Development
 
 ### Prerequisites
 - Java 21+, Maven 3.9+
-- Node.js 20+
+- Node.js 22+
 - Docker Desktop (for Postgres + integration tests)
 
-### Option A — Docker Compose (recommended)
+### Option A, Docker Compose (recommended)
 
 ```bash
 # 1. Clone
@@ -162,7 +173,7 @@ cd tech-consulting-tool
 
 # 2. Configure env
 cp .env.example .env
-# edit .env — at minimum set POSTGRES_PASSWORD and JWT_SECRET
+# edit .env: at minimum set POSTGRES_PASSWORD and JWT_SECRET
 # JWT_SECRET should be at least 32 chars. Generate with:
 #   openssl rand -base64 48
 
@@ -175,22 +186,22 @@ docker compose up --build
 # Database  → localhost:5432
 ```
 
-### Option B — Run services individually
+### Option B, Run services individually
 
 ```bash
-# Terminal 1 — Postgres
+# Terminal 1: Postgres
 docker run -d --name consulting_db \
   -e POSTGRES_DB=consulting_db \
   -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=postgres \
   -p 5432:5432 postgres:15-alpine
 
-# Terminal 2 — Backend
+# Terminal 2: Backend
 cd backend
 export JWT_SECRET="$(openssl rand -base64 48)"
 mvn spring-boot:run
 
-# Terminal 3 — Frontend
+# Terminal 3: Frontend
 cd frontend
 cp .env.example .env.local
 npm ci
@@ -199,10 +210,23 @@ npm run dev   # http://localhost:5173
 
 ---
 
-## 🧪 Testing
+## The live demo
+
+The [live demo](https://mustaphaukizuru.github.io/tech-consulting-tool/) is the real interface with a small in-browser stand-in for the API ([`lib/demo.ts`](frontend/src/lib/demo.ts)). It needs no server, uses invented data and resets on reload. To rebuild it:
 
 ```bash
-# Backend (uses Testcontainers — needs Docker running)
+cd frontend
+VITE_DEMO=true npm run build -- --base=/tech-consulting-tool/
+```
+
+It is served from the `gh-pages` branch.
+
+---
+
+## Testing
+
+```bash
+# Backend (uses Testcontainers: needs Docker running)
 cd backend && mvn verify
 
 # Frontend
@@ -211,14 +235,14 @@ cd frontend && npm run typecheck && npm test
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
 ### Backend → Railway
 
 1. Push to GitHub.
 2. Railway → New Project → Deploy from GitHub → select the repo, root `backend/`.
 3. Railway auto-detects the Dockerfile.
-4. Add a PostgreSQL plugin — Railway injects `DATABASE_URL`.
+4. Add a PostgreSQL plugin, Railway injects `DATABASE_URL`.
 5. Set these env vars on the backend service:
    ```
    SPRING_PROFILES_ACTIVE=prod
@@ -239,7 +263,7 @@ cd frontend && npm run typecheck && npm test
 
 ---
 
-## 🔐 Environment Variables Reference
+## Environment Variables Reference
 
 ### Backend
 
@@ -263,19 +287,19 @@ cd frontend && npm run typecheck && npm test
 
 ---
 
-## 🧩 What's next (P2/P3 features deferred)
+## What's next (P2/P3 features deferred)
 
-These are intentionally left for future work — they each need external accounts or non-trivial scope:
+These are intentionally left for future work, they each need external accounts or non-trivial scope:
 
-- **Invoicing** — PDF generation + Stripe checkout
-- **File uploads** — Cloudflare R2 / S3 storage
-- **Email notifications** — Spring Mail + SMTP
-- **Real-time updates** — WebSockets / SSE
-- **Tailwind 4 / React 19** — defer until ecosystem catches up
-- **Prometheus dashboards** — Grafana Cloud setup
+- **Invoicing**: PDF generation + Stripe checkout
+- **File uploads**: Cloudflare R2 / S3 storage
+- **Email notifications**: Spring Mail + SMTP
+- **Real-time updates**: WebSockets / SSE
+- **Tailwind 4 / React 19**: defer until ecosystem catches up
+- **Prometheus dashboards**: Grafana Cloud setup
 
 ---
 
-## 👨‍💻 Author
+## ‍Author
 
 **Mustapha Ukizuru** · [mustaphaukizuru.com](https://mustaphaukizuru.com) · [LinkedIn](https://linkedin.com/in/mustaphaukizuru) · [GitHub](https://github.com/mustaphaukizuru)

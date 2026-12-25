@@ -1,0 +1,4 @@
+{
+  "build": { "env": { "VITE_DEMO": "true" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
