@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCents, formatDate, formatMinutes } from './utils'
+import { formatCents, formatDate, localDay, formatMinutes } from './utils'
 import { problemMessage } from './api'
 
 describe('formatMinutes', () => {
@@ -23,6 +23,10 @@ it('says when there is no date', () => {
 
 it('keeps a calendar day on the same day in any time zone', () => {
   expect(formatDate('2026-12-24')).toBe('Dec 24')
+})
+
+it('uses the local day for a new entry, late in the evening too', () => {
+  expect(localDay(new Date(2026, 11, 24, 23, 30))).toBe('2026-12-24')
 })
 
 describe('problemMessage', () => {

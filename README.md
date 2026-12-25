@@ -14,11 +14,6 @@ An account book for consultants who bill by the hour: clients, projects, tasks a
 
 *Jornal is a sample brand that I designed for this project. The people, companies and figures are invented.*
 
----|---|
-| ![Project list](docs/screenshots/projects.png) | ![Tasks, time and revenue for one project](docs/screenshots/project-detail.png) |
-
-*The people, companies and figures in these screenshots are invented.*
-
 ---
 
 ## Tech Stack

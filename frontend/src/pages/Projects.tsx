@@ -13,7 +13,7 @@ import { FullPageLoading, Spinner } from '@/components/ui/Spinner'
 import EmptyState from '@/components/ui/EmptyState'
 import Modal from '@/components/ui/Modal'
 import { useAuth } from '@/hooks/useAuth'
-import type { Project } from '@/types/project'
+import type { Project, ProjectInput } from '@/types/project'
 import type { ProjectStatus } from '@/types/api'
 
 const projectSchema = z.object({
@@ -21,10 +21,22 @@ const projectSchema = z.object({
   description: z.string().optional(),
   status: z.enum(['PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']),
   clientId: z.coerce.number().int().positive().optional().nullable(),
+  budget: z.coerce.number().min(0, 'Enter 0 or more').optional().nullable(),
 })
 
 type FormInput = z.input<typeof projectSchema>
 type FormValues = z.output<typeof projectSchema>
+
+const emptyToNull = (v: unknown) => (v === '' || v === undefined ? null : v)
+
+// PUT replaces the whole project, so the fields the form doesn't show go back as they were.
+const toInput = ({ budget, ...values }: FormValues, current?: Project | null): ProjectInput => ({
+  ...values,
+  budgetCents: budget ? Math.round(budget * 100) : null,
+  consultantId: current?.consultantId,
+  startDate: current?.startDate,
+  endDate: current?.endDate,
+})
 
 export default function Projects() {
   const { hasRole } = useAuth()
@@ -62,7 +74,7 @@ export default function Projects() {
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, input }: { id: number; input: FormValues }) =>
+    mutationFn: ({ id, input }: { id: number; input: ProjectInput }) =>
       projectsService.update(id, input),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['projects'] })
@@ -179,7 +191,8 @@ export default function Projects() {
         )}
       </div>
 
-      <ProjectFormModal
+      {/* A fresh form each time, so the last record never fills in the next one */}
+      {modalOpen && (<ProjectFormModal
         open={modalOpen}
         onClose={closeModal}
         initial={editing}
@@ -187,10 +200,10 @@ export default function Projects() {
         isSubmitting={createMutation.isPending || updateMutation.isPending}
         errorMessage={problemMessage(createMutation.error ?? updateMutation.error, '')}
         onSubmit={values => {
-          if (editing) updateMutation.mutate({ id: editing.id, input: values })
-          else createMutation.mutate(values)
+          if (editing) updateMutation.mutate({ id: editing.id, input: toInput(values, editing) })
+          else createMutation.mutate(toInput(values))
         }}
-      />
+      />)}
     </div>
   )
 }
@@ -219,8 +232,9 @@ function ProjectFormModal({ open, onClose, initial, clients, isSubmitting, error
           description: initial.description ?? '',
           status: initial.status,
           clientId: initial.clientId,
+          budget: initial.budgetCents ? initial.budgetCents / 100 : null,
         }
-      : { title: '', description: '', status: 'PENDING', clientId: null },
+      : { title: '', description: '', status: 'PENDING', clientId: null, budget: null },
   })
 
   return (
@@ -252,11 +266,16 @@ function ProjectFormModal({ open, onClose, initial, clients, isSubmitting, error
           </div>
           <div>
             <label className="form-label">Client</label>
-            <select className="input" {...register('clientId')}>
+            <select className="input" {...register('clientId', { setValueAs: emptyToNull })}>
               <option value="">No client</option>
               {clients.map(c => <option key={c.id} value={c.id}>{c.companyName}</option>)}
             </select>
           </div>
+        </div>
+        <div>
+          <label className="form-label" htmlFor="budget">Budget in USD</label>
+          <input id="budget" type="number" min={0} step="0.01" className="input" placeholder="Optional" {...register('budget', { setValueAs: emptyToNull })} />
+          {errors.budget && <p className="form-error">{errors.budget.message}</p>}
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <button type="button" onClick={() => { onClose(); reset() }} className="btn-secondary">Cancel</button>

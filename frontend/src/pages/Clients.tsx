@@ -137,7 +137,8 @@ export default function Clients() {
         )}
       </div>
 
-      <ClientFormModal
+      {/* A fresh form each time, so the last record never fills in the next one */}
+      {modalOpen && (<ClientFormModal
         open={modalOpen}
         onClose={close}
         initial={editing}
@@ -148,7 +149,7 @@ export default function Clients() {
           if (editing) update.mutate({ id: editing.id, input: cleaned })
           else create.mutate(cleaned)
         }}
-      />
+      />)}
     </div>
   )
 }

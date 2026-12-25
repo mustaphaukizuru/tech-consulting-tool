@@ -20,7 +20,7 @@ export default function TimeEntries() {
   const billableMinutes = entries.filter(e => e.billable).reduce((s, e) => s + e.minutes, 0)
   const revenue = entries
     .filter(e => e.billable && e.rateCents)
-    .reduce((s, e) => s + Math.round((e.minutes * (e.rateCents ?? 0)) / 60), 0)
+    .reduce((s, e) => s + Math.floor((e.minutes * (e.rateCents ?? 0)) / 60), 0)
 
   return (
     <div className="page">

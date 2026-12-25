@@ -13,7 +13,7 @@ import { ProjectStatusBadge, TaskStatusBadge } from '@/components/ui/StatusBadge
 import { FullPageLoading, Spinner } from '@/components/ui/Spinner'
 import EmptyState from '@/components/ui/EmptyState'
 import Modal from '@/components/ui/Modal'
-import { formatMinutes, formatCents, formatDate } from '@/lib/utils'
+import { formatMinutes, formatCents, formatDate, localDay } from '@/lib/utils'
 import { useAuth } from '@/hooks/useAuth'
 
 const taskSchema = z.object({
@@ -138,6 +138,7 @@ function TasksSection({ projectId, tasks, isLoading, canEdit }: {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['tasks', { projectId }] })
       setOpen(false)
+      reset()
     },
   })
 
@@ -245,6 +246,7 @@ function TimeSection({ projectId, entries, isLoading }: {
       qc.invalidateQueries({ queryKey: ['time-entries', 'summary', projectId] })
       qc.invalidateQueries({ queryKey: ['time-entries', 'mine'] })
       setOpen(false)
+      reset()
     },
   })
 
@@ -253,10 +255,10 @@ function TimeSection({ projectId, entries, isLoading }: {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['time-entries', { projectId }] })
       qc.invalidateQueries({ queryKey: ['time-entries', 'summary', projectId] })
+      qc.invalidateQueries({ queryKey: ['time-entries', 'mine'] })
     },
   })
 
-  const today = new Date().toISOString().slice(0, 10)
   const {
     register,
     handleSubmit,
@@ -264,7 +266,7 @@ function TimeSection({ projectId, entries, isLoading }: {
     formState: { errors },
   } = useForm<TimeInput, unknown, TimeValues>({
     resolver: zodResolver(timeSchema),
-    defaultValues: { minutes: 60, workDate: today, billable: true },
+    defaultValues: { minutes: 60, workDate: localDay(), billable: true },
   })
 
   return (

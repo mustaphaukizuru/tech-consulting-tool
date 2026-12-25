@@ -1,14 +1,12 @@
 import type { TimeEntry } from '@/types/time-entry'
-import { formatMinutes } from '@/lib/utils'
-
-const key = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+import { formatMinutes, localDay } from '@/lib/utils'
 
 /** Hours per day for the last `days` days, billable below and the rest on top. */
 export default function HoursChart({ entries, days = 14 }: { entries: TimeEntry[]; days?: number }) {
   const bars = Array.from({ length: days }, (_, i) => {
     const date = new Date()
     date.setDate(date.getDate() - (days - 1 - i))
-    const own = entries.filter(e => e.workDate === key(date))
+    const own = entries.filter(e => e.workDate === localDay(date))
     const billable = own.filter(e => e.billable).reduce((s, e) => s + e.minutes, 0)
     return { date, billable, other: own.reduce((s, e) => s + e.minutes, 0) - billable }
   })

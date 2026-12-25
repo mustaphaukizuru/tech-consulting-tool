@@ -39,7 +39,7 @@ export default function Dashboard() {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="title">Good to see you, {user?.fullName.split(' ')[0]}</h1>
-          <p className="mt-1 text-lg text-soft">{formatMinutes(total)} in your book, and {active.length} projects in progress.</p>
+          <p className="mt-1 text-lg text-soft">{formatMinutes(total)} in your book, and {active.length} {active.length === 1 ? 'project' : 'projects'} in progress.</p>
         </div>
         <Link to="/projects" className="btn-primary">Log hours on a project</Link>
       </header>
